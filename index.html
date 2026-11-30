@@ -54,10 +54,12 @@
     }
 
     /* ===== 전체 레이아웃 ===== */
+    /* ===== 전체 레이아웃 (여백 최소화 풀스크린) ===== */
     .app-shell {
       width: 100%;
       height: 100%;
       padding: 14px 24px 16px;
+      padding: 6px 10px 8px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -111,6 +113,8 @@
       flex-wrap: wrap;
       gap: 0.6rem 1rem;
       padding-bottom: 10px;
+      gap: 0.4rem 0.7rem;
+      padding-bottom: 6px;
       border-bottom: 1px solid rgba(120, 113, 108, 0.2);
     }
 
@@ -207,6 +211,7 @@
       -webkit-justify-content: center;
       justify-content: center;
       padding: 8px 0;
+      padding: 4px 0;
     }
 
     .status-card {
@@ -216,6 +221,20 @@
       max-width: 68rem;
       border-radius: 1.5rem;
       padding: 1.35rem 2.2rem 1.55rem;
+      max-width: 100%;
+      height: 100%;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      border-radius: 1.15rem;
+      padding: 0.85rem 1.2rem 0.95rem;
       text-align: center;
       border: 4px solid transparent;
       -webkit-transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
@@ -280,6 +299,8 @@
       flex-wrap: wrap;
       gap: 0.65rem;
       margin-bottom: 1.05rem;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .status-meta-row.center-only {
@@ -409,20 +430,26 @@
     /* 대폭 상향 조정된 메인 상태 문구 (글자 수 3단계 자동 크기) */
     .status-main {
       font-size: 7.4rem;
+      font-size: 9.4rem;
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.08;
       margin: 0.15rem 0 0.7rem;
+      line-height: 1.04;
+      margin: 0.2rem 0 0.45rem;
       word-break: keep-all;
     }
 
     .status-main.status-main-long {
       font-size: 5.9rem;
+      font-size: 7.2rem;
     }
 
     .status-main.status-main-xl {
       font-size: 4.2rem;
       line-height: 1.15;
+      font-size: 5.0rem;
+      line-height: 1.1;
     }
 
     .status-entering {
@@ -465,8 +492,13 @@
       font-weight: 600;
       line-height: 1.38;
       opacity: 0.92;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.3;
+      opacity: 0.94;
       word-break: keep-all;
       margin-bottom: 0.2rem;
+      margin-bottom: 0.1rem;
     }
 
     /* 상단 영업시간 요약 바 */
@@ -598,6 +630,8 @@
       min-width: 0;
       border-radius: 1rem;
       padding: 0.72rem 1.2rem;
+      border-radius: 0.85rem;
+      padding: 0.48rem 0.9rem;
       overflow: hidden;
       display: -webkit-box;
       display: -webkit-flex;
@@ -606,6 +640,7 @@
       -webkit-align-items: center;
       align-items: center;
       gap: 0.85rem;
+      gap: 0.65rem;
     }
 
     body.theme-light .notice-box {
@@ -624,9 +659,11 @@
       flex: 0 0 auto;
       display: inline-block;
       font-size: 0.96rem;
+      font-size: 1.05rem;
       font-weight: 900;
       letter-spacing: 0.06em;
       padding: 0.32rem 0.82rem;
+      padding: 0.34rem 0.85rem;
       border-radius: 0.55rem;
       background-color: #D97706;
       color: #FFFFFF;
@@ -645,12 +682,15 @@
       overflow: hidden;
       position: relative;
       min-height: 2.6rem;
+      min-height: 3.1rem;
     }
 
     .notice-text {
       font-size: 2.1rem;
+      font-size: 2.7rem;
       font-weight: 800;
       line-height: 1.3;
+      line-height: 1.24;
       -webkit-transition: opacity 0.38s ease, -webkit-transform 0.38s ease;
       transition: opacity 0.38s ease, transform 0.38s ease;
     }
@@ -1054,6 +1094,7 @@
     /* 세로형 태블릿 대응 */
     @media screen and (orientation: portrait) {
       .app-shell { padding: 14px 16px; }
+      .app-shell { padding: 6px 8px; }
       .top-hours-wrap {
         -webkit-box-ordinal-group: 4;
         -webkit-order: 3;
@@ -1063,6 +1104,7 @@
         text-align: left;
       }
       .status-card { padding: 1.45rem 1.2rem; }
+      .status-card { padding: 0.9rem 0.9rem; }
       .status-meta-row {
         -webkit-box-pack: center;
         -webkit-justify-content: center;
@@ -1072,6 +1114,10 @@
       .status-main.status-main-long { font-size: 4.2rem; }
       .status-main.status-main-xl { font-size: 3.1rem; }
       .notice-text { font-size: 1.75rem; }
+      .status-main { font-size: 6.6rem; }
+      .status-main.status-main-long { font-size: 5.0rem; }
+      .status-main.status-main-xl { font-size: 3.6rem; }
+      .notice-text { font-size: 2.2rem; }
       .bottom-bar {
         -webkit-box-orient: vertical;
         -webkit-box-direction: normal;
@@ -1642,14 +1688,24 @@
         document.documentElement.style.fontSize = px.toFixed(2) + 'px';
 
         // 글 크기 1.5 등 고배율 시 하단 안내 문구가 화면 밖으로 밀리지 않도록 자동 보정
+        // 글 크기 1.5 등 고배율 시 하단 안내 문구가 화면 밖으로 밀리지 않도록 내부 콘텐츠 높이 기준 자동 보정
         var topBar = document.getElementById('topBar');
         var statusCard = document.getElementById('statusCard');
+        var metaRow = document.getElementById('statusMetaRow');
+        var mainEl = document.getElementById('statusMain');
+        var subEl = document.getElementById('statusSub');
         var bottomBar = document.getElementById('bottomBar');
         if (!topBar || !statusCard || !bottomBar) return;
+        if (!topBar || !mainEl || !bottomBar) return;
 
         for (var i = 0; i < 12; i++) {
+        for (var i = 0; i < 14; i++) {
           var bottomH = (bottomBar.className.indexOf('hidden') !== -1) ? 0 : (bottomBar.offsetHeight || 0);
           var neededH = (topBar.offsetHeight || 0) + (statusCard.offsetHeight || 0) + bottomH + 46;
+          var subH = (subEl && subEl.className.indexOf('hidden') === -1) ? (subEl.offsetHeight || 0) : 0;
+          var cardPadPx = Math.round(px * 2.6);
+          var cardContentH = (metaRow ? metaRow.offsetHeight : 0) + (mainEl.offsetHeight || 0) + subH + cardPadPx;
+          var neededH = (topBar.offsetHeight || 0) + cardContentH + bottomH + 22;
           if (neededH <= h || px <= 10.5) break;
           px = Math.max(10.5, px * 0.93);
           document.documentElement.style.fontSize = px.toFixed(2) + 'px';
